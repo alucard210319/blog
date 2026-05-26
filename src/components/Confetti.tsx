@@ -1,14 +1,16 @@
-import type { Props as IConfettiOptions } from 'react-confetti'
+import type { ComponentProps, ReactElement } from 'react'
 
 import { useState } from 'react'
 import Confetti from 'react-confetti'
 import { useWindowSize } from 'react-use'
 
+type ConfettiOptions = ComponentProps<typeof Confetti>
+
 function useConfetti(
-  options?: Partial<IConfettiOptions>
-): [() => void, React.ReactElement | null] {
+  options?: Partial<ConfettiOptions>
+): [() => void, ReactElement | null] {
   const { width, height } = useWindowSize()
-  const [confetti, setConfetti] = useState<React.ReactElement | null>(null)
+  const [confetti, setConfetti] = useState<ReactElement | null>(null)
 
   function createConfetti() {
     const confetti = (
